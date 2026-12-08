@@ -1,13 +1,11 @@
-# MMM-bergfex.at
-bergfex.at snow reports retrieved from http://www.bergfex.at/oesterreich/schneewerte/. 
+# MMM-bergfex
+Displays snow reports from Bergfex. The `country` setting selects the country page and matching Bergfex domain.
 
-Available countries are listed on Bergfex.at
-
-<img src="screenshot.png" width="50%" alt="Bergfex.at results screenshot">
+<img src="screenshot.png" width="50%" alt="Bergfex snow reports">
 
 ### Download and Installation 
 
-To use this module, clone this repository to your __modules__ folder of your MagicMirror: `git clone https://github.com/FatTony404/MMM-bergfex.git`
+To use this module, clone this repository to your __modules__ folder of your MagicMirror: `git clone https://github.com/BadTorro/MMM-bergfex.git`
 
 Go to `MMM-bergfex` module directory and run `npm install`. 
 
@@ -32,24 +30,26 @@ See following example configuration:
 			'Koralpe'
 		],
 		shortenArea: 20,
-		cssclassrow: 'normal',
-		cssclassheader: 'bright',
+		cssClassRow: 'normal',
+		cssClassHeader: 'bright',
 		country: 'oesterreich',	
-		showUpdateHint: true,			
+		showDate: false,
 	}
 },
 ```
+
+The `country` setting supports Austria (`AT` or `oesterreich`), Switzerland (`CH` or `schweiz`), Germany (`DE` or `deutschland`), Italy (`IT` or `italien`), and France (`FR` or `frankreich`). Country codes and names are case-insensitive.
 
 The following properties can be configured:
 
 |Option|Description|Values|Default|
 |---|---|---|---|
-|updateInterval|The update interval. Determines the refresh rate in ms at which sensor is read.<br>**Example:** `updateInterval: 10000`|int|`30*60*1000`ms = 30min|
-|animationSpeed|Speed of animation when updates occur.<br>**Example:** `animationSpeed: 0`|int|0|
-|header|The name that should be displayed at the top of the module<br>**Example:** `header: 'bergfex.at'`|String|'bergfex.at'|
-|skiareas|This is an array with strings of the skiareas to display. String must exactly match the name on http://www.bergfex.at/oesterreich/schneewerte/<br>|array of strings|''|
-|shortenArea|number of characters skiarea names will be shortened to.<br>**Example:** `shortenArea: 20`|int|20|
-|cssclassheader|CSS class for the table header (bright, normal, etc).<br>**Example:** `cssclassheader: normal`|String|'normal'|
-|cssclassrow|CSS class for the table rows (normal, light, etc).<br>**Example:** `cssclassrow: light`|String|'light'|
-|country|Country/region used when fetching snow values. Use `AT`/`oesterreich`, `CH`/`schweiz`, `DE`/`deutschland`, `IT`/`italien`, or `FR`/`frankreich` to select the corresponding Bergfex domain and country page.<br>**Example:** `country: 'DE'`|String|'oesterreich', 'schweiz', 'deutschland', 'italien', 'frankreich', 'AT', 'CH', 'DE', 'IT', 'FR'|
-|showDate|Shows the update time.<br>**Example:** `showDate: true`|boolean|'true','false'|
+|updateInterval|The refresh interval in milliseconds.<br>**Example:** `updateInterval: 10000`|Number|`30*60*1000` (30 minutes)|
+|animationSpeed|Animation speed in milliseconds when updates occur.<br>**Example:** `animationSpeed: 0`|Number|`0`|
+|header|Text displayed above the report.<br>**Example:** `header: 'Snow Report'`|String|`'Bergfex.at'`|
+|skiareas|Array of ski area names to display. Each name must exactly match a name on the selected Bergfex country page.|Array of strings|`['Hauser Kaibling / Schladming - Ski amade', 'Hochkar']`|
+|shortenArea|Maximum number of characters displayed for each ski area name.<br>**Example:** `shortenArea: 20`|Number|`20`|
+|cssClassHeader|CSS class for the table header (for example, `bright` or `normal`).<br>**Example:** `cssClassHeader: 'bright'`|String|`'xsmall bright'`|
+|cssClassRow|CSS class for table rows.<br>**Example:** `cssClassRow: 'normal'`|String|`'xsmall'`|
+|country|Country page and domain to fetch. Supports Austria (`AT` or `oesterreich`), Switzerland (`CH` or `schweiz`), Germany (`DE` or `deutschland`), Italy (`IT` or `italien`), and France (`FR` or `frankreich`).<br>**Example:** `country: 'DE'`|String|`'oesterreich'`|
+|showDate|Whether to display the report update time.<br>**Example:** `showDate: true`|Boolean|`false`|
