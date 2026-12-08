@@ -26,7 +26,23 @@ module.exports = NodeHelper.create({
 	var self = this;
 
 	// assemble URL 
-	const URL = "http://www.bergfex.at/"+self.config.country+"/schneewerte"; 
+	const country = self.config.country.toLowerCase();
+	const countrySettings = {
+		at: {domain: 'at', path: 'oesterreich'},
+		oesterreich: {domain: 'at', path: 'oesterreich'},
+		ch: {domain: 'ch', path: 'schweiz'},
+		schweiz: {domain: 'ch', path: 'schweiz'},
+		de: {domain: 'de', path: 'deutschland'},
+		deutschland: {domain: 'de', path: 'deutschland'},
+		it: {domain: 'it', path: 'italien'},
+		italien: {domain: 'it', path: 'italien'},
+		fr: {domain: 'fr', path: 'frankreich'},
+		frankreich: {domain: 'fr', path: 'frankreich'}
+	};
+	const selectedCountry = countrySettings[country];
+	const countryPath = selectedCountry ? selectedCountry.path : self.config.country;
+	const domain = selectedCountry ? selectedCountry.domain : 'at';
+	const URL = "http://www.bergfex."+domain+"/"+countryPath+"/schneewerte";
 
 	request(URL, function (err, response, html) {
 		let $ = cheerio.load(html);
@@ -44,7 +60,7 @@ module.exports = NodeHelper.create({
 			allSnowReports.push(entry);
 		});
 
-		console.log(allSnowReports.length + " snow reports from bergfex.at retrieved.");
+		console.log(allSnowReports.length + " snow reports from bergfex." + domain + " retrieved.");
 
 		var selSnowReports = [];
 		for (var i=0; i<self.config.skiareas.length; i++) {

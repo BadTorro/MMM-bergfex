@@ -51,5 +51,5 @@ The following properties can be configured:
 |shortenArea|number of characters skiarea names will be shortened to.<br>**Example:** `shortenArea: 20`|int|20|
 |cssclassheader|CSS class for the table header (bright, normal, etc).<br>**Example:** `cssclassheader: normal`|String|'normal'|
 |cssclassrow|CSS class for the table rows (normal, light, etc).<br>**Example:** `cssclassrow: light`|String|'light'|
-|country|Bergfex.at country. Determines which country is selected when fetching the snow values.<br>**Example:** `country: oesterreich`|String|'oesterreich', 'schweiz'|
+|country|Country/region used when fetching snow values. Use `AT`/`oesterreich`, `CH`/`schweiz`, `DE`/`deutschland`, `IT`/`italien`, or `FR`/`frankreich` to select the corresponding Bergfex domain and country page.<br>**Example:** `country: 'DE'`|String|'oesterreich', 'schweiz', 'deutschland', 'italien', 'frankreich', 'AT', 'CH', 'DE', 'IT', 'FR'|
 |showDate|Shows the update time.<br>**Example:** `showDate: true`|boolean|'true','false'|
